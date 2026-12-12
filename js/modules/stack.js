@@ -5,7 +5,7 @@
 export function initStack() {
   const cards = [...document.querySelectorAll(".project")];
   if (cards.length < 2) return;
-  const desktop = window.matchMedia("(min-width: 901px)");
+  const desktop = window.matchMedia("(min-width: 901px) and (min-height: 561px)");
 
   const update = () => {
     if (!desktop.matches) return;

@@ -704,15 +704,18 @@
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  /* space between cards = scroll time to read a card before the next one slides over it */
+  gap: 45vh;
   padding-bottom: 40px;
 }
 .project {
   position: sticky;
-  top: calc(var(--menubar-h) + 24px + var(--n, 0) * 18px);
+  top: calc(var(--menubar-h) + 16px + var(--n, 0) * 12px);
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  min-height: min(640px, calc(100vh - var(--menubar-h) - 60px));
+  grid-template-columns: 0.92fr 1.08fr;
+  /* the whole card always fits on screen under the menu bar */
+  height: calc(100vh - var(--menubar-h) - 32px - var(--n, 0) * 12px);
+  max-height: 760px;
   background: linear-gradient(140deg, rgba(26, 61, 86, 0.92), rgba(11, 33, 49, 0.94));
   transform-origin: top center;
   transition: transform 0.2s linear, filter 0.2s linear;
@@ -770,9 +773,10 @@
 .project__body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: clamp(26px, 3.6vw, 44px);
+  gap: clamp(8px, 1.6vh, 18px);
+  padding: clamp(16px, 3vh, 40px) clamp(24px, 3vw, 40px);
   overflow: auto;
+  scrollbar-width: thin;
 }
 .project__num {
   font-size: 15px;
@@ -781,13 +785,19 @@
   font-family: var(--font-mono);
 }
 .project__body h2 {
-  font-size: clamp(28px, 3.2vw, 42px);
+  font-size: clamp(24px, min(2.6vw, 4.2vh), 38px);
 }
 .project__body > p {
   color: var(--text-muted);
+  font-size: clamp(14px, min(1.2vw, 2.1vh), 17px);
+  line-height: 1.45;
+}
+.project__body .chip {
+  padding: 5px 12px;
+  font-size: 13px;
 }
 .project__role {
-  padding: 18px 20px;
+  padding: clamp(10px, 1.6vh, 16px) 18px;
   border-radius: var(--radius-m);
   background: rgba(219, 255, 0, 0.08);
   border: 1px solid rgba(219, 255, 0, 0.28);
@@ -805,21 +815,22 @@
   font-size: 22px;
 }
 .project__role p {
-  margin-top: 6px;
-  font-size: 16px;
+  margin-top: 4px;
+  font-size: clamp(14px, 2vh, 16px);
+  line-height: 1.45;
 }
 .team {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px 16px;
-  font-size: 14px;
+  gap: 4px 20px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 .team li {
   display: flex;
   justify-content: space-between;
   border-bottom: 1px dashed rgba(247, 250, 252, 0.14);
-  padding-bottom: 6px;
+  padding-bottom: 4px;
 }
 .team li b {
   color: var(--text);
@@ -836,12 +847,16 @@
   font-size: 15px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 560px) {
+  .stack {
+    gap: 40px;
+  }
   .project {
     position: relative;
     top: auto;
     grid-template-columns: 1fr;
-    min-height: 0;
+    height: auto;
+    max-height: none;
     transform: none;
     filter: none;
   }
