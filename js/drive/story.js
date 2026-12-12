@@ -1,5 +1,5 @@
 /**
- * story.js — the résumé, split into roadside stops.
+ * story.js: the résumé, split into roadside stops.
  * Each stop names the landmark sprite drawn next to the road (see sprites.js),
  * which side of the road it stands on, and the text shown on the info card.
  */
@@ -10,7 +10,7 @@ export const STOPS = [
     icon: "i-person",
     kicker: "Village entrance",
     title: "Welcome. I'm Emin.",
-    text: "First-year Electrical and Electronics Engineering student at ADA University, from Baku. Keep driving and the road will tell you the rest.",
+    text: "First-year Electrical and Electronics Engineering student at ADA University, from Baku. The rest of my story is further down the road.",
   },
   {
     landmark: "school",
