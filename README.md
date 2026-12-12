@@ -43,7 +43,7 @@ Every page shares the same navigation bar (styled like the macOS menu bar) and a
 - **Colours:** Midnight Navy `#102C40` as the main background, Cloud White `#F7FAFC` for text and surfaces, Electric Lime `#DBFF00` as the accent.
 - **Liquid glass:** cards use `backdrop-filter` blur, a bright rim and a highlight that follows the mouse, over a slowly moving blurred background.
 - **Apple-style system UI:** a menu bar with a clock, window frames with traffic-light buttons, and squircle app icons. The icons are my own SVGs drawn in the style of SF Symbols.
-- **Scroll animation:** elements fade in as they appear, a paragraph lights up word by word, the timeline fills as you scroll, and project cards stack on top of each other.
+- **Scroll animation:** elements fade in as they appear, a paragraph lights up word by word, and the timeline fills as you scroll.
 - Works on phones (the menu bar turns into a dropdown) and respects the "reduce motion" system setting.
 
 ## The driving game

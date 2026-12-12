@@ -8,7 +8,6 @@ import { initGlassLight } from "./modules/glass.js";
 import { initScrollText } from "./modules/scroll-text.js";
 import { initVideoViewer } from "./modules/video-viewer.js";
 import { initParallax } from "./modules/parallax.js";
-import { initStack } from "./modules/stack.js";
 import { initTimeline } from "./modules/timeline.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,5 +18,4 @@ initGlassLight();
 initScrollText();
 initVideoViewer();
 initTimeline();
-initStack();
 if (!reduceMotion) initParallax();

@@ -699,28 +699,20 @@
 }
 
 /* --------------------------------------------------------------------------
-   PROJECTS — stacking cards
+   PROJECTS — project cards, one after another
    -------------------------------------------------------------------------- */
 .stack {
   display: flex;
   flex-direction: column;
-  /* space between cards = scroll time to read a card before the next one slides over it */
-  gap: 45vh;
+  gap: 40px;
   padding-bottom: 40px;
 }
 .project {
-  position: sticky;
-  top: calc(var(--menubar-h) + 16px + var(--n, 0) * 12px);
+  position: relative;
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
-  /* the whole card always fits on screen under the menu bar */
-  height: calc(100vh - var(--menubar-h) - 32px - var(--n, 0) * 12px);
-  max-height: 760px;
+  min-height: min(600px, calc(100vh - var(--menubar-h) - 48px));
   background: linear-gradient(140deg, rgba(26, 61, 86, 0.92), rgba(11, 33, 49, 0.94));
-  transform-origin: top center;
-  transition: transform 0.2s linear, filter 0.2s linear;
-  transform: scale(var(--shrink, 1));
-  filter: brightness(var(--dim, 1));
 }
 .project__media {
   position: relative;
@@ -775,8 +767,6 @@
   flex-direction: column;
   gap: clamp(8px, 1.6vh, 18px);
   padding: clamp(16px, 3vh, 40px) clamp(24px, 3vw, 40px);
-  overflow: auto;
-  scrollbar-width: thin;
 }
 .project__num {
   font-size: 15px;
@@ -847,18 +837,10 @@
   font-size: 15px;
 }
 
-@media (max-width: 900px), (max-height: 560px) {
-  .stack {
-    gap: 40px;
-  }
+@media (max-width: 900px) {
   .project {
-    position: relative;
-    top: auto;
     grid-template-columns: 1fr;
-    height: auto;
-    max-height: none;
-    transform: none;
-    filter: none;
+    min-height: 0;
   }
   .project__media {
     aspect-ratio: 16 / 10;
