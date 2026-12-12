@@ -35,7 +35,8 @@ Every page shares the same navigation bar (styled like the macOS menu bar) and a
 │   ├── modules/          One file per feature (menu bar, scroll reveal, ...)
 │   └── drive/            The driving game, split into road, scenery, sprites, HUD and story
 ├── images/               Photos, favicon and the SVG icon set
-└── audio/                Engine idle and rev loops for the driving game (cut from a real car recording)
+├── audio/                Engine idle and rev loops for the driving game (cut from a real car recording)
+└── jsconfig.json         Tells VS Code the JavaScript uses ES modules
 ```
 
 ## Design
