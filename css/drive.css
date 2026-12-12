@@ -238,12 +238,25 @@ kbd {
 .touch-btn[data-control="right"] {
   left: 106px;
 }
-.touch-btn--brake {
-  right: 18px;
-  width: 92px;
-  font-size: 15px;
+.touch-btn--pedal {
+  width: 84px;
+  height: 96px;
+  gap: 2px;
+  align-content: center;
+  font-size: 14px;
   font-weight: 700;
-  color: #ffb4b4;
+}
+.touch-btn--pedal span {
+  font-size: 22px;
+  line-height: 1;
+}
+.touch-btn--gas {
+  right: 18px;
+  color: var(--lime);
+}
+.touch-btn--reverse {
+  right: 114px;
+  color: var(--white);
 }
 .touch-btn.is-pressed {
   background: var(--lime);

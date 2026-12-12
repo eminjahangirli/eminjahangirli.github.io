@@ -33,7 +33,6 @@ const canvas = stage.querySelector("[data-canvas]");
 const ctx = canvas.getContext("2d");
 const intro = stage.querySelector("[data-intro]");
 const muteBtn = stage.querySelector("[data-mute]");
-const touch = window.matchMedia("(pointer: coarse)").matches;
 
 const hud = new Hud(stage, STOPS.length);
 const input = createInput(stage);
@@ -147,7 +146,7 @@ function update(dt) {
   if (state.mode === "driving") {
     state.driveTime += dt;
     steerTarget = (keys.left ? -1 : 0) + (keys.right ? 1 : 0);
-    const gas = keys.up || (touch && !keys.down);
+    const gas = keys.up;
     state.throttle = gas || (keys.down && state.speed <= 0);
     if (gas) state.speed += (state.speed < 0 ? BRAKE : ACCEL) * dt;
     else if (keys.down) state.speed -= (state.speed > 0 ? BRAKE : ACCEL * 0.6) * dt; // brake, then reverse
