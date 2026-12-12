@@ -1,52 +1,83 @@
 /**
- * audio.js — engine hum and police siren, both synthesised with the
- * Web Audio API (no sound files). Starts only after the player presses
- * "Start engine", as browsers require.
+ * audio.js: engine and police siren.
+ * The engine uses two looped recordings of a real car (audio/engine-idle.wav
+ * and audio/engine-rev.wav, cut from one recording). Idle plays when no pedal
+ * is pressed, the rev loop fades in while the player accelerates forward or
+ * in reverse. The siren and the end "thud" are synthesised with Web Audio.
+ * Sound starts only after the player presses "Start the engine", as browsers require.
  */
+const SOUNDS = { idle: "audio/engine-idle.wav", rev: "audio/engine-rev.wav" };
+const VOLUME = 0.5;
+
 export class CarAudio {
   constructor() {
     this.ctx = null;
     this.muted = false;
+    this.engineOn = true;
   }
 
   start() {
-    if (this.ctx) return;
+    if (this.ctx) {
+      this.ctx.resume();
+      return;
+    }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     const ctx = (this.ctx = new AC());
     this.master = ctx.createGain();
-    this.master.gain.value = this.muted ? 0 : 0.5;
+    this.master.gain.value = this.muted ? 0 : VOLUME;
     this.master.connect(ctx.destination);
 
-    // engine: two detuned saws through a low-pass filter
-    this.engineGain = ctx.createGain();
-    this.engineGain.gain.value = 0.05;
-    this.filter = ctx.createBiquadFilter();
-    this.filter.type = "lowpass";
-    this.filter.frequency.value = 400;
-    this.osc1 = ctx.createOscillator();
-    this.osc2 = ctx.createOscillator();
-    this.osc1.type = "sawtooth";
-    this.osc2.type = "sawtooth";
-    this.osc1.frequency.value = 40;
-    this.osc2.frequency.value = 40.7;
-    this.osc1.connect(this.filter);
-    this.osc2.connect(this.filter);
-    this.filter.connect(this.engineGain);
+    this.engineGain = ctx.createGain(); // overall engine level (used to switch the engine off)
     this.engineGain.connect(this.master);
-    this.osc1.start();
-    this.osc2.start();
+    this.idleGain = ctx.createGain();
+    this.revGain = ctx.createGain();
+    this.idleGain.gain.value = 0;
+    this.revGain.gain.value = 0;
+    this.idleGain.connect(this.engineGain);
+    this.revGain.connect(this.engineGain);
+
+    // load both loops, then start them together
+    Promise.all(
+      Object.values(SOUNDS).map((url) =>
+        fetch(url)
+          .then((r) => r.arrayBuffer())
+          .then((data) => new Promise((ok, fail) => ctx.decodeAudioData(data, ok, fail)))
+      )
+    )
+      .then(([idle, rev]) => {
+        this.idleSrc = this.loop(idle, this.idleGain);
+        this.revSrc = this.loop(rev, this.revGain);
+        this.idleGain.gain.setTargetAtTime(0.9, ctx.currentTime, 0.3);
+      })
+      .catch(() => {
+        /* no engine sound if the files can't load; the game still works */
+      });
   }
 
-  /** speedPercent: 0..1 */
-  setEngine(speedPercent) {
-    if (!this.ctx) return;
+  loop(buffer, out) {
+    const src = this.ctx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = true;
+    src.connect(out);
+    src.start();
+    return src;
+  }
+
+  /**
+   * speedPercent: 0..1 (absolute speed, forward or backward)
+   * throttle: true while a pedal is pressed to accelerate (forward or in reverse)
+   */
+  setEngine(speedPercent, throttle) {
+    if (!this.idleSrc || !this.engineOn) return;
     const t = this.ctx.currentTime;
-    const f = 38 + speedPercent * 85;
-    this.osc1.frequency.setTargetAtTime(f, t, 0.1);
-    this.osc2.frequency.setTargetAtTime(f * 1.012, t, 0.1);
-    this.filter.frequency.setTargetAtTime(300 + speedPercent * 900, t, 0.1);
-    this.engineGain.gain.setTargetAtTime(0.035 + speedPercent * 0.05, t, 0.15);
+    // crossfade: quick when pressing the pedal, a bit slower when letting go
+    const tc = throttle ? 0.12 : 0.3;
+    this.revGain.gain.setTargetAtTime(throttle ? 0.75 : 0, t, tc);
+    this.idleGain.gain.setTargetAtTime(throttle ? 0.15 : 0.9, t, tc);
+    // the faster the car goes, the higher the engine sounds
+    this.revSrc.playbackRate.setTargetAtTime(0.8 + speedPercent * 0.45, t, 0.2);
+    this.idleSrc.playbackRate.setTargetAtTime(1 + speedPercent * 0.2, t, 0.3);
   }
 
   siren(on) {
@@ -82,7 +113,13 @@ export class CarAudio {
   }
 
   stopEngine() {
+    this.engineOn = false;
     if (this.engineGain) this.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.4);
+  }
+
+  restartEngine() {
+    this.engineOn = true;
+    if (this.engineGain) this.engineGain.gain.setTargetAtTime(1, this.ctx.currentTime, 0.2);
   }
 
   /** the low "thud" when the busted screen appears */
@@ -104,7 +141,7 @@ export class CarAudio {
 
   toggleMute() {
     this.muted = !this.muted;
-    if (this.master) this.master.gain.setTargetAtTime(this.muted ? 0 : 0.5, this.ctx.currentTime, 0.05);
+    if (this.master) this.master.gain.setTargetAtTime(this.muted ? 0 : VOLUME, this.ctx.currentTime, 0.05);
     return this.muted;
   }
 }

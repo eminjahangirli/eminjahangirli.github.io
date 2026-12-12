@@ -142,11 +142,13 @@ function update(dt) {
   const speedPct = state.speed / MAX_SPEED;
   const keys = input.keys;
   let steerTarget = 0;
+  state.throttle = false; // is a pedal pressed to accelerate? (drives the engine sound)
 
   if (state.mode === "driving") {
     state.driveTime += dt;
     steerTarget = (keys.left ? -1 : 0) + (keys.right ? 1 : 0);
     const gas = keys.up || (touch && !keys.down);
+    state.throttle = gas || (keys.down && state.speed <= 0);
     if (gas) state.speed += (state.speed < 0 ? BRAKE : ACCEL) * dt;
     else if (keys.down) state.speed -= (state.speed > 0 ? BRAKE : ACCEL * 0.6) * dt; // brake, then reverse
     else state.speed -= Math.sign(state.speed) * Math.min(Math.abs(state.speed), COAST * dt);
@@ -168,6 +170,7 @@ function update(dt) {
       // the player still has control for a moment
       steerTarget = (keys.left ? -1 : 0) + (keys.right ? 1 : 0);
       state.speed += (keys.up ? ACCEL : -COAST) * dt;
+      state.throttle = keys.up;
     } else {
       // then the car is guided onto the shoulder and stops
       steerTarget = Math.max(-0.7, Math.min(0.7, (PULL_OVER_X - state.playerX) * 1.6));
@@ -207,7 +210,7 @@ function update(dt) {
   state.topSpeed = Math.max(state.topSpeed, state.speed);
 
   scenery.update(seg.curve, speedPct, dt);
-  audio.setEngine(state.mode === "stopped" ? 0 : Math.abs(speedPct));
+  audio.setEngine(Math.abs(speedPct), state.throttle);
 
   // which résumé stop are we at?
   const idx = track.find(state.position).index;
@@ -326,7 +329,7 @@ function restart() {
   hud.setProgress(0);
   hud.current = null;
   audio.muted = muted;
-  if (audio.engineGain) audio.engineGain.gain.value = 0.04;
+  audio.restartEngine();
   startDriving();
 }
 
