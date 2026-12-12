@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emin Jahangirli · Projects</title>
+    <meta name="description" content="SITE 1101 projects by Emin Jahangirli: logic gates on a breadboard, an Hour of Code lesson in Agsu and a LEGO EV3 line-following robot." />
+    <meta name="theme-color" content="#102C40" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__blob ambient__blob--sky"></div>
+      <div class="ambient__blob ambient__blob--lime"></div>
+      <div class="ambient__blob ambient__blob--white"></div>
+    </div>
+
+    <header class="menubar">
+      <a class="menubar__brand" href="index.html" aria-label="Emin Jahangirli, home">
+        <span class="menubar__logo" aria-hidden="true">EJ</span>
+        <span>Emin Jahangirli</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="menubar__links">
+          <li><a class="menubar__link" href="index.html">Home</a></li>
+          <li><a class="menubar__link" href="about.html">About</a></li>
+          <li><a class="menubar__link" href="projects.html" aria-current="page">Projects</a></li>
+          <li><a class="menubar__link menubar__link--game" href="drive.html">Test Drive</a></li>
+        </ul>
+      </nav>
+      <div class="menubar__status">
+        <a class="menubar__icon" href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener" aria-label="Source code of this website on GitHub" title="View this site's code on GitHub"><svg aria-hidden="true"><use href="images/icons.svg#i-github"></use></svg></a>
+        <span class="menubar__clock" data-clock aria-hidden="true"></span>
+        <button class="menubar__icon menubar__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true"><use href="images/icons.svg#i-menu"></use></svg></button>
+      </div>
+      <div class="menubar__progress" aria-hidden="true"></div>
+    </header>
+    <nav class="menubar__dropdown glass" id="mobile-menu" aria-label="Mobile">
+      <a href="index.html"><svg aria-hidden="true"><use href="images/icons.svg#i-house"></use></svg>Home</a>
+      <a href="about.html"><svg aria-hidden="true"><use href="images/icons.svg#i-person"></use></svg>About</a>
+      <a href="projects.html" aria-current="page"><svg aria-hidden="true"><use href="images/icons.svg#i-folder"></use></svg>Projects</a>
+      <a href="drive.html"><svg aria-hidden="true"><use href="images/icons.svg#i-wheel"></use></svg>Test Drive</a>
+    </nav>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow" data-reveal>Projects</span>
+          <h1 data-reveal>Things we <span class="text-lime">built.</span></h1>
+          <p class="lede" data-reveal>
+            Three team projects from SITE 1101, all done with Team 44 (Aykhan Bayramov, Fuad Karimli, Farid Nurulu and
+            me), plus this website. Each one has a video. Press play on a photo to watch it here.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 30px">
+        <div class="container stack">
+          <article class="project glass" id="project-1" style="--n: 0">
+            <div class="project__media">
+              <div class="window__bar">
+                <div class="window__lights"><span></span><span></span><span></span></div>
+                <div class="window__title">xor-gate-breadboard.jpg</div>
+              </div>
+              <img src="images/project1-logic-gates.jpg" alt="Breadboard with a power supply module, push buttons, an LED and jumper wires wired into logic gates" loading="lazy" width="1600" height="875" />
+              <button class="project__play" type="button" data-video="liLJHjFX1M8" data-video-title="Project 1: Logic gates on a breadboard" aria-label="Play the video for Project 1"><svg aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg></button>
+            </div>
+            <div class="project__body">
+              <span class="project__num">Project 1 · Team 44</span>
+              <h2>Logic gates on a breadboard</h2>
+              <div class="chips"><span class="chip">Digital logic</span><span class="chip">Breadboard</span><span class="chip">Teamwork</span></div>
+              <p>Our first team project was to build the basic logic gates out of real components on a breadboard and show each one working on video. None of us had worked with logic gates before, so we split the work by gate and each person owned one.</p>
+              <p>XOR was the hardest of the four, because its output is on only when exactly one input is on. It took us the longest to get right, and we finished it together with Team 32.</p>
+              <div class="project__role">
+                <h3>My part <b>31%</b></h3>
+                <p>I led the team and made the plan for who builds what. I built the XOR gate myself and made the video.</p>
+              </div>
+              <ul class="team" aria-label="Team members and what they built"><li><span>Emin</span><b>XOR</b></li><li><span>Aykhan</span><b>AND</b></li><li><span>Farid</span><b>OR</b></li><li><span>Fuad</span><b>NOT</b></li></ul>
+              <div class="project__actions">
+                <button class="btn btn--primary" type="button" data-video="liLJHjFX1M8" data-video-title="Project 1: Logic gates on a breadboard"><svg aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg> Watch the video</button>
+                <a class="btn btn--glass" href="https://youtu.be/liLJHjFX1M8" target="_blank" rel="noopener">Open on YouTube <svg aria-hidden="true"><use href="images/icons.svg#i-arrow"></use></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project glass" id="project-2" style="--n: 1">
+            <div class="project__media">
+              <div class="window__bar">
+                <div class="window__lights"><span></span><span></span><span></span></div>
+                <div class="window__title">hour-of-code-agsu.jpg</div>
+              </div>
+              <img src="images/project2-hour-of-code.jpg" alt="Eleven children sitting around a table with a laptop during the Hour of Code lesson in Celayir village" loading="lazy" width="1600" height="903" />
+              <button class="project__play" type="button" data-video="QfWqreeAU7o" data-video-title="Project 2: Hour of Code in Celayir village, Agsu" aria-label="Play the video for Project 2"><svg aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg></button>
+            </div>
+            <div class="project__body">
+              <span class="project__num">Project 2 · Team 44</span>
+              <h2>Hour of Code in Celayir village, Agsu</h2>
+              <div class="chips"><span class="chip">Teaching</span><span class="chip">Hour of Code</span><span class="chip">Community</span></div>
+              <p>For Project 2 we took an Hour of Code lesson out of the city. Our class was 11 children from Celayir village in the Agsu district, sitting around one table with our laptop.</p>
+              <p>Farid opened with what computer science is, in simple words. After that the lesson was built around Bug Arena, and all four of us moved between the kids helping them through the levels. Everyone left with a printed certificate and a small gift.</p>
+              <div class="project__role">
+                <h3>My part <b>28%</b></h3>
+                <p>I led the team, printed the certificates, bought the gifts, taught the children how Bug Arena works and edited the video.</p>
+              </div>
+              <ul class="team" aria-label="Team members and what they built"><li><span>Emin</span><b>Lead, video</b></li><li><span>Aykhan</span><b>Teaching</b></li><li><span>Farid</span><b>CS intro</b></li><li><span>Fuad</span><b>Camera</b></li></ul>
+              <div class="project__actions">
+                <button class="btn btn--primary" type="button" data-video="QfWqreeAU7o" data-video-title="Project 2: Hour of Code in Celayir village, Agsu"><svg aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg> Watch the video</button>
+                <a class="btn btn--glass" href="https://youtu.be/QfWqreeAU7o" target="_blank" rel="noopener">Open on YouTube <svg aria-hidden="true"><use href="images/icons.svg#i-arrow"></use></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project glass" id="project-3" style="--n: 2">
+            <div class="project__media">
+              <div class="window__bar">
+                <div class="window__lights"><span></span><span></span><span></span></div>
+                <div class="window__title">ev3-line-follower.jpg</div>
+              </div>
+              <img src="images/project3-line-follower.jpg" alt="LEGO Mindstorms EV3 robot following a black tape line with right-angle turns on a grey floor" loading="lazy" width="1600" height="900" />
+              <button class="project__play" type="button" data-video="oko6KUzjMRg" data-video-title="Project 3: Line-following robot with LEGO EV3" aria-label="Play the video for Project 3"><svg aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg></button>
+            </div>
+            <div class="project__body">
+              <span class="project__num">Project 3 · Team 44</span>
+              <h2>Line-following robot with LEGO EV3</h2>
+              <div class="chips"><span class="chip">Robotics</span><span class="chip">LEGO Mindstorms EV3</span><span class="chip">Colour sensor</span></div>
+              <p>Project 3 was robotics: build and program a LEGO Mindstorms EV3 robot that follows a black tape line on the floor using a colour sensor. The track had several sharp right-angle turns, so the robot had to react quickly when the line changed direction.</p>
+              <p>It was the first time any of us had used an EV3. Aykhan built the hardware and wired the motors and sensor, Farid went through the code to find the errors, and Fuad filmed the runs.</p>
+              <div class="project__role">
+                <h3>My part <b>28%</b></h3>
+                <p>I coordinated the project, simulated the robot with the help of AI before testing it on the real track, and edited the video.</p>
+              </div>
+              <ul class="team" aria-label="Team members and what they built"><li><span>Emin</span><b>Lead, simulation</b></li><li><span>Aykhan</span><b>Hardware</b></li><li><span>Farid</span><b>Code review</b></li><li><span>Fuad</span><b>Camera</b></li></ul>
+              <div class="project__actions">
+                <button class="btn btn--primary" type="button" data-video="oko6KUzjMRg" data-video-title="Project 3: Line-following robot with LEGO EV3"><svg aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg> Watch the video</button>
+                <a class="btn btn--glass" href="https://youtu.be/oko6KUzjMRg" target="_blank" rel="noopener">Open on YouTube <svg aria-hidden="true"><use href="images/icons.svg#i-arrow"></use></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project glass" id="project-4" style="--n: 3">
+            <div class="project__media">
+              <div class="window__bar">
+                <div class="window__lights"><span></span><span></span><span></span></div>
+                <div class="window__title">drive.js</div>
+              </div>
+              <div class="code-art" aria-hidden="true"><span class="c">// project 4: this website</span>
+<span class="k">const</span> pages = [<span class="s">"home"</span>, <span class="s">"about"</span>, <span class="s">"projects"</span>];
+<span class="k">const</span> palette = {
+  navy:  <span class="s">"#102C40"</span>,
+  white: <span class="s">"#F7FAFC"</span>,
+  lime:  <span class="s">"#DBFF00"</span>,
+};
+
+<span class="k">function</span> <span class="f">drive</span>(resume) {
+  <span class="k">for</span> (<span class="k">const</span> stop <span class="k">of</span> resume) {
+    <span class="f">showOnRoadside</span>(stop);
+  }
+  <span class="f">police</span>().<span class="f">pullOver</span>(); <span class="c">// ★★★★★</span>
+}</div>
+            </div>
+            <div class="project__body">
+              <span class="project__num">Project 4 · Individual</span>
+              <h2>This website</h2>
+              <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Git and GitHub Pages</span></div>
+              <p>
+                The final SITE 1101 project: a personal site in plain HTML, CSS and JavaScript, tracked with git and hosted
+                on GitHub Pages. I chose a dark navy, white and lime palette, a "liquid glass" look and system UI borrowed
+                from macOS: the menu bar on top, the Dock at the bottom and window frames around photos.
+              </p>
+              <p>
+                The bonus part is the <a class="text-lime" href="drive.html">Test Drive</a>, a small driving game made on a
+                canvas where my résumé is placed along a village road. I built the site with an AI agent and reviewed
+                every step; the full chat is part of my submission.
+              </p>
+              <div class="project__actions">
+                <a class="btn btn--primary" href="drive.html"><svg aria-hidden="true"><use href="images/icons.svg#i-wheel"></use></svg> Play the Test Drive</a>
+                <a class="btn btn--glass" href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="images/icons.svg#i-github"></use></svg> View the code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="dock glass" aria-label="Footer">
+        <a class="dock__item" href="index.html">
+          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-house"></use></svg></span><span class="dock__label">Home</span>
+        </a>
+        <a class="dock__item" href="about.html">
+          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-person"></use></svg></span><span class="dock__label">About</span>
+        </a>
+        <a class="dock__item" href="projects.html" aria-current="page">
+          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-folder"></use></svg></span><span class="dock__label">Projects</span>
+        </a>
+        <a class="dock__item" href="drive.html">
+          <span class="app-icon app-icon--lime"><svg aria-hidden="true"><use href="images/icons.svg#i-wheel"></use></svg></span><span class="dock__label">Test Drive</span>
+        </a>
+        <span class="dock__divider" aria-hidden="true"></span>
+        <a class="dock__item" href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener">
+          <span class="app-icon app-icon--white"><svg aria-hidden="true"><use href="images/icons.svg#i-github"></use></svg></span><span class="dock__label">Code on GitHub</span>
+        </a>
+      </nav>
+      <p class="site-footer__note">
+        © 2026 Emin Jahangirli · SITE 1101 at ADA University · Built with HTML, CSS and JavaScript ·
+        <a href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener">Source on GitHub</a>
+      </p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
