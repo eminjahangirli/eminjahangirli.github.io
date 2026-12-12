@@ -1,5 +1,5 @@
 /**
- * story.js: the résumé, split into roadside stops.
+ * story.js: the resume, split into roadside stops.
  * Each stop names the landmark sprite drawn next to the road (see sprites.js),
  * which side of the road it stands on, and the text shown on the info card.
  */
@@ -97,7 +97,7 @@ export const STOPS = [
     side: 1,
     icon: "i-sparkles",
     kicker: "Leaving the village",
-    title: "That's my whole résumé",
+    title: "That's my whole resume",
     text: "Thanks for the drive. Hmm... is that a siren behind you?",
   },
 ];
@@ -107,5 +107,5 @@ export const CHASE_CARD = {
   icon: "i-wheel",
   kicker: "Wanted level rising",
   title: "Pull over!",
-  text: "Reading a whole résumé at this speed is apparently illegal around here.",
+  text: "Reading a whole resume at this speed is apparently illegal around here.",
 };

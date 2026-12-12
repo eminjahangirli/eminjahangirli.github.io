@@ -283,7 +283,7 @@ function sheep() {
 }
 
 /* ======================================================================
-   Landmarks (one per résumé stop)
+   Landmarks (one per resume stop)
    ====================================================================== */
 
 const landmarks = {
@@ -295,7 +295,7 @@ const landmarks = {
       ctx.fillRect(w - 102, 120, 32, h - 130);
       sign(ctx, 30, 70, w - 60, 230, [
         { text: "WELCOME", size: 74 },
-        { text: "to Emin's résumé", size: 44, weight: 600 },
+        { text: "to Emin's resume", size: 44, weight: 600 },
         { text: "drive slowly · read the signs", size: 30, weight: 500, color: "rgba(247,250,252,0.7)" },
       ]);
       // flower beds
@@ -880,7 +880,7 @@ const landmarks = {
       ctx.fillStyle = "#222";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("RÉSUMÉ", w / 2, 128);
+      ctx.fillText("RESUME", w / 2, 128);
       ctx.font = `600 26px Inter, "Segoe UI", sans-serif`;
       ctx.fillText("end of village", w / 2, 192);
       ctx.strokeStyle = "#d62828";

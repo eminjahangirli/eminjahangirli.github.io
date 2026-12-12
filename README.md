@@ -13,7 +13,7 @@ It is a static site written in plain HTML, CSS and JavaScript (no frameworks, no
 | Home | `index.html` | Profile photo, a short intro, quick facts and links to my projects |
 | About | `about.html` | Education, experience (internship, volunteering, MUN), skills and languages |
 | Projects | `projects.html` | Project 1 (logic gates), Project 2 (Hour of Code), Project 3 (EV3 robot) and this website, with photos and videos |
-| Test Drive | `drive.html` | Bonus gamified résumé: drive a car down a village road and read my story from the roadside |
+| Test Drive | `drive.html` | Bonus gamified resume: drive a car down a village road and read my story from the roadside |
 
 Every page shares the same navigation bar (styled like the macOS menu bar) and a simple glass footer with page links, and both include an icon linking to this repository.
 
@@ -24,7 +24,7 @@ Every page shares the same navigation bar (styled like the macOS menu bar) and a
 ├── index.html            Home
 ├── about.html            About
 ├── projects.html         Projects
-├── drive.html            Gamified résumé (bonus)
+├── drive.html            Gamified resume (bonus)
 ├── css/
 │   ├── base.css          Design tokens (colours, fonts), reset, background
 │   ├── components.css    Menu bar, glass cards, buttons, footer, video viewer
@@ -51,7 +51,7 @@ Every page shares the same navigation bar (styled like the macOS menu bar) and a
 `drive.html` draws a pseudo-3D road on a `<canvas>`, the same basic technique as old arcade racing games: the road is cut into short segments that are projected onto the screen, with curves and hills. All the scenery (houses, trees, the bus stop, the robot workshop, the police car) is drawn with code, so there are no image files from other games.
 
 - **Controls:** arrow keys or WASD on a computer, on-screen buttons on a phone.
-- Each roadside landmark shows one part of my résumé.
+- Each roadside landmark shows one part of my resume.
 - At the end a police car catches up, pulls you over, and the game ends on a "busted" screen with five wanted stars.
 
 ## Running it locally

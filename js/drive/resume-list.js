@@ -1,5 +1,5 @@
 /**
- * resume-list.js — prints the same résumé stops as a plain list under the
+ * resume-list.js — prints the same resume stops as a plain list under the
  * game, for anyone who would rather read than drive (or uses a screen reader).
  */
 export function renderResumeList(container, stops) {

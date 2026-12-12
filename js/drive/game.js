@@ -211,7 +211,7 @@ function update(dt) {
   scenery.update(seg.curve, speedPct, dt);
   audio.setEngine(Math.abs(speedPct), state.throttle);
 
-  // which résumé stop are we at?
+  // which resume stop are we at?
   const idx = track.find(state.position).index;
   let current = -1;
   STOPS.forEach((_, i) => {
