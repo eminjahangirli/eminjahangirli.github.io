@@ -33,9 +33,10 @@ export function initStack() {
 function initSnap(cards, desktop) {
   const stack = cards[0].parentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let busyUntil = 0; // the smooth scroll to a card is still running
-  let locked = false; // swallowing the rest of a gesture that already moved one card
+  const DURATION = 380; // ms for the glide to the next card
+  let anim = null; // { to, dir, end }
   let lastWheel = 0;
+  let lastAbs = 0;
 
   // scroll position at which each card is pinned and fully in view
   const snapPoints = () => {
@@ -48,9 +49,21 @@ function initSnap(cards, desktop) {
     });
   };
 
-  const go = (y) => {
-    window.scrollTo({ top: y, behavior: reduced.matches ? "auto" : "smooth" });
-    busyUntil = performance.now() + 750;
+  // quick ease-out glide (the browser's own smooth scroll is too slow over this distance)
+  const go = (to, dir) => {
+    const from = window.scrollY;
+    const start = performance.now();
+    const duration = reduced.matches ? 0 : DURATION;
+    anim = { to, dir, end: start + duration };
+    const step = (now) => {
+      if (!anim || anim.to !== to) return;
+      const t = duration ? Math.min(1, (now - start) / duration) : 1;
+      const eased = 1 - Math.pow(1 - t, 3);
+      window.scrollTo({ top: from + (to - from) * eased, behavior: "instant" }); // "instant" overrides the CSS smooth scrolling
+      if (t < 1) requestAnimationFrame(step);
+      else anim = null;
+    };
+    requestAnimationFrame(step);
   };
 
   window.addEventListener(
@@ -58,31 +71,31 @@ function initSnap(cards, desktop) {
     (e) => {
       if (!desktop.matches || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
       const now = performance.now();
-      const sameGesture = now - lastWheel < 180; // trackpad momentum or a fast wheel spin
+      const abs = Math.abs(e.deltaY);
+      const dir = Math.sign(e.deltaY);
+      // a trackpad's coasting sends smaller and smaller deltas: treat that as the same gesture
+      const coasting = now - lastWheel < 120 && (abs < lastAbs || abs < 20);
       lastWheel = now;
-      if (locked) {
-        if (sameGesture || now < busyUntil) {
-          e.preventDefault();
-          return;
-        }
-        locked = false;
-      }
+      lastAbs = abs;
 
       const points = snapPoints();
       const first = points[0];
       const last = points[points.length - 1];
-      const y = window.scrollY;
-      const down = e.deltaY > 0;
+      // while gliding, judge from where the glide is heading
+      const y = anim ? anim.to : window.scrollY;
+      const down = dir > 0;
       const near = window.innerHeight;
       const inZone = down ? y > first - near && y < last - 2 : y < last + near && y > first + 2;
-      if (!inZone) return;
 
-      e.preventDefault();
-      const target = down ? points.find((p) => p > y + 2) : [...points].reverse().find((p) => p < y - 2);
-      if (target !== undefined) {
-        go(target);
-        locked = true;
+      if (anim && dir === anim.dir) {
+        e.preventDefault(); // one card per gesture: ignore the rest while gliding
+        return;
       }
+      if (!inZone) return;
+      e.preventDefault();
+      if (coasting) return;
+      const target = down ? points.find((p) => p > y + 2) : [...points].reverse().find((p) => p < y - 2);
+      if (target !== undefined) go(target, dir);
     },
     { passive: false }
   );
