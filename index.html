@@ -57,9 +57,8 @@
           <div class="hero__text">
             <span class="eyebrow">Baku · ADA University · Electrical &amp; Electronics Engineering</span>
             <h1 class="hero__title" aria-label="Hi, I'm Emin.">
-              <span><i style="--d: 0">Hi,</i></span>
-              <span><i style="--d: 1">I'm</i></span>
-              <span class="text-lime"><i style="--d: 2">Emin.</i></span>
+              <span><i style="--d: 0">Hi, I'm</i></span>
+              <span class="text-lime"><i style="--d: 1">Emin.</i></span>
             </h1>
             <p class="hero__intro">
               I'm <strong>Emin Jahangirli</strong>, a first-year Electrical and Electronics Engineering student at ADA
@@ -231,28 +230,28 @@
     </main>
 
     <footer class="site-footer">
-      <nav class="dock glass" aria-label="Footer">
-        <a class="dock__item" href="index.html" aria-current="page">
-          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-house"></use></svg></span><span class="dock__label">Home</span>
-        </a>
-        <a class="dock__item" href="about.html">
-          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-person"></use></svg></span><span class="dock__label">About</span>
-        </a>
-        <a class="dock__item" href="projects.html">
-          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-folder"></use></svg></span><span class="dock__label">Projects</span>
-        </a>
-        <a class="dock__item" href="drive.html">
-          <span class="app-icon app-icon--lime"><svg aria-hidden="true"><use href="images/icons.svg#i-wheel"></use></svg></span><span class="dock__label">Test Drive</span>
-        </a>
-        <span class="dock__divider" aria-hidden="true"></span>
-        <a class="dock__item" href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener">
-          <span class="app-icon app-icon--white"><svg aria-hidden="true"><use href="images/icons.svg#i-github"></use></svg></span><span class="dock__label">Code on GitHub</span>
-        </a>
-      </nav>
-      <p class="site-footer__note">
-        © 2026 Emin Jahangirli · SITE 1101 at ADA University · Built with HTML, CSS and JavaScript ·
-        <a href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener">Source on GitHub</a>
-      </p>
+      <div class="site-footer__inner glass">
+        <div class="site-footer__brand">
+          <p class="site-footer__name">Emin Jahangirli<span class="text-lime">.</span></p>
+          <p class="site-footer__text">Electrical and Electronics Engineering student at ADA University in Baku.</p>
+        </div>
+        <nav class="site-footer__col" aria-label="Footer">
+          <p class="site-footer__heading">Pages</p>
+          <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="drive.html">Test Drive</a></li>
+          </ul>
+        </nav>
+        <div class="site-footer__col">
+          <p class="site-footer__heading">Code</p>
+          <ul>
+            <li><a class="site-footer__repo" href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="images/icons.svg#i-github"></use></svg><span>GitHub repository</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__note">© 2026 Emin Jahangirli · SITE 1101 at ADA University · Built with HTML, CSS and JavaScript</p>
     </footer>
 
     <script type="module" src="js/main.js"></script>

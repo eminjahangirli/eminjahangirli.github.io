@@ -1,6 +1,6 @@
 /* ==========================================================================
    components.css — shared UI: menu bar, glass surfaces, buttons, windows,
-   chips, dock footer, scroll-reveal states and the video viewer
+   chips, footer, scroll-reveal states and the video viewer
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -389,97 +389,106 @@
 }
 
 /* --------------------------------------------------------------------------
-   Footer: a Dock with magnifying icons
+   Footer: a simple glass panel with links
    -------------------------------------------------------------------------- */
 .site-footer {
-  padding: 60px var(--gutter) 34px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
+  padding: 80px var(--gutter) 30px;
 }
-
-.dock {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 24px;
-  overflow: visible;
-}
-
-.dock__item {
+.site-footer__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+  padding: 34px 38px;
+  border-radius: 28px;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
-.dock__item .app-icon {
-  width: 52px;
-  height: 52px;
-  transform-origin: 50% 100%;
-  transform: scale(var(--scale, 1)) translateY(calc((var(--scale, 1) - 1) * -10px));
-  transition: transform 0.18s ease-out;
-}
-.dock__item[aria-current="page"]::after {
+.site-footer__inner::before {
   content: "";
   position: absolute;
-  bottom: -7px;
-  width: 4px;
-  height: 4px;
+  top: 0;
+  left: 38px;
+  right: 38px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--lime), transparent 70%);
+}
+.site-footer__name {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.site-footer__text {
+  margin-top: 10px;
+  max-width: 34ch;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.site-footer__heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 14px;
+}
+.site-footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.site-footer__col a {
+  color: var(--text-muted);
+  font-size: 15px;
+  transition: color 0.2s;
+}
+.site-footer__col a:hover,
+.site-footer__col a:focus-visible,
+.site-footer__col a[aria-current="page"] {
+  color: var(--white);
+}
+.site-footer__col a[aria-current="page"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
   border-radius: 50%;
-  background: var(--white);
+  background: var(--lime);
+  vertical-align: middle;
 }
-.dock__divider {
-  align-self: stretch;
-  width: 1px;
-  margin: 4px 2px;
-  background: rgba(247, 250, 252, 0.2);
+.site-footer__repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
-
-/* tooltip label above each Dock icon */
-.dock__label {
-  position: absolute;
-  bottom: calc(100% + 18px);
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: rgba(11, 33, 49, 0.9);
-  border: 1px solid var(--glass-border);
-  font-size: 13px;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.2s, transform 0.2s;
-  pointer-events: none;
+.site-footer__repo svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
-.dock__item:hover .dock__label,
-.dock__item:focus-visible .dock__label {
-  opacity: 1;
-  transform: none;
-}
-
 .site-footer__note {
-  font-size: 14px;
+  margin-top: 22px;
+  font-size: 13px;
   color: var(--text-faint);
   text-align: center;
 }
-.site-footer__note a {
-  color: var(--text-muted);
-  border-bottom: 1px solid rgba(247, 250, 252, 0.25);
-}
-.site-footer__note a:hover {
-  color: var(--lime);
-  border-color: var(--lime);
-}
 
-@media (max-width: 480px) {
-  .dock {
-    gap: 6px;
-    padding: 8px;
+@media (max-width: 720px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    padding: 28px 24px;
   }
-  .dock__item .app-icon {
-    width: 44px;
-    height: 44px;
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+  .site-footer__inner::before {
+    left: 24px;
+    right: 24px;
   }
 }
 

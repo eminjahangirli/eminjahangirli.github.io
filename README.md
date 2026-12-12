@@ -15,7 +15,7 @@ It is a static site written in plain HTML, CSS and JavaScript (no frameworks, no
 | Projects | `projects.html` | Project 1 (logic gates), Project 2 (Hour of Code), Project 3 (EV3 robot) and this website, with photos and videos |
 | Test Drive | `drive.html` | Bonus gamified résumé: drive a car down a village road and read my story from the roadside |
 
-Every page shares the same navigation bar (styled like the macOS menu bar) and footer (styled like the macOS Dock), and both include an icon linking to this repository.
+Every page shares the same navigation bar (styled like the macOS menu bar) and a simple glass footer with page links, and both include an icon linking to this repository.
 
 ## Folder structure
 
@@ -27,12 +27,12 @@ Every page shares the same navigation bar (styled like the macOS menu bar) and f
 ├── drive.html            Gamified résumé (bonus)
 ├── css/
 │   ├── base.css          Design tokens (colours, fonts), reset, background
-│   ├── components.css    Menu bar, glass cards, buttons, Dock footer, video viewer
+│   ├── components.css    Menu bar, glass cards, buttons, footer, video viewer
 │   ├── pages.css         Layouts for Home, About and Projects
 │   └── drive.css         Layout and HUD for the driving game
 ├── js/
 │   ├── main.js           Entry point for the normal pages
-│   ├── modules/          One file per feature (menu bar, scroll reveal, Dock, ...)
+│   ├── modules/          One file per feature (menu bar, scroll reveal, ...)
 │   └── drive/            The driving game, split into road, scenery, sprites, HUD and story
 └── images/               Photos, favicon and the SVG icon set
 ```
@@ -41,7 +41,7 @@ Every page shares the same navigation bar (styled like the macOS menu bar) and f
 
 - **Colours:** Midnight Navy `#102C40` as the main background, Cloud White `#F7FAFC` for text and surfaces, Electric Lime `#DBFF00` as the accent.
 - **Liquid glass:** cards use `backdrop-filter` blur, a bright rim and a highlight that follows the mouse, over a slowly moving blurred background.
-- **Apple-style system UI:** a menu bar with a clock, window frames with traffic-light buttons, squircle app icons and a Dock with magnification. The icons are my own SVGs drawn in the style of SF Symbols.
+- **Apple-style system UI:** a menu bar with a clock, window frames with traffic-light buttons, and squircle app icons. The icons are my own SVGs drawn in the style of SF Symbols.
 - **Scroll animation:** elements fade in as they appear, a paragraph lights up word by word, the timeline fills as you scroll, and project cards stack on top of each other.
 - Works on phones (the menu bar turns into a dropdown) and respects the "reduce motion" system setting.
 
