@@ -688,7 +688,7 @@ const landmarks = {
       }
       sign(ctx, 380, 180, 440, 110, [
         { text: "INTERNSHIP", size: 50 },
-        { text: "diving & ROV operations", size: 26, weight: 600 },
+        { text: "underwater ROV operations", size: 26, weight: 600 },
       ]);
     }),
 

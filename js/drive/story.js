@@ -58,7 +58,7 @@ export const STOPS = [
     icon: "i-drop",
     kicker: "SOCAR-Dalgidj LLC · Jul to Aug 2025",
     title: "Engineering internship",
-    text: "Pre-project preparation for air diving and ROV operations: maintenance, lifting, and watching repairs up close.",
+    text: "Helped prepare ROVs (remotely operated vehicles) that are lowered into the sea: maintenance, lifting, and watching repairs up close.",
   },
   {
     landmark: "grandstand",

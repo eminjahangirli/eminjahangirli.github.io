@@ -24,6 +24,7 @@ const BRAKE = MAX_SPEED / 1.2;
 const COAST = MAX_SPEED / 7;
 const OFFROAD_LIMIT = MAX_SPEED / 3;
 const OFFROAD_DECEL = MAX_SPEED / 1.5;
+const REVERSE_MAX = MAX_SPEED * 0.5; // top speed backwards (45 km/h)
 const CENTRIFUGAL = 0.22;
 const PULL_OVER_X = 1.5; // where the car stops: on the right shoulder
 
@@ -146,9 +147,9 @@ function update(dt) {
     state.driveTime += dt;
     steerTarget = (keys.left ? -1 : 0) + (keys.right ? 1 : 0);
     const gas = keys.up || (touch && !keys.down);
-    if (gas) state.speed += ACCEL * dt;
-    else if (keys.down) state.speed -= BRAKE * dt;
-    else state.speed -= COAST * dt;
+    if (gas) state.speed += (state.speed < 0 ? BRAKE : ACCEL) * dt;
+    else if (keys.down) state.speed -= (state.speed > 0 ? BRAKE : ACCEL * 0.6) * dt; // brake, then reverse
+    else state.speed -= Math.sign(state.speed) * Math.min(Math.abs(state.speed), COAST * dt);
     if (!state.moved && (keys.up || keys.left || keys.right)) {
       state.moved = true;
       hud.hideHint();
@@ -189,22 +190,24 @@ function update(dt) {
   state.steer += (steerTarget - state.steer) * Math.min(1, dt * 6);
 
   // sideways movement + the road's curve pushing the car outwards
-  const dx = dt * 2.4 * Math.max(speedPct, 0);
+  const dx = dt * 2.4 * Math.abs(speedPct);
   state.playerX += state.steer * dx;
-  state.playerX -= dx * speedPct * seg.curve * CENTRIFUGAL;
+  state.playerX -= dx * Math.abs(speedPct) * seg.curve * CENTRIFUGAL;
 
   // grass slows the car down
   const offroad = Math.abs(state.playerX) > 1.1 && state.mode === "driving";
-  if (offroad && state.speed > OFFROAD_LIMIT) state.speed -= OFFROAD_DECEL * dt;
-  state.shake = offroad && state.speed > 1 ? (Math.random() - 0.5) * 0.012 : 0;
+  if (offroad && Math.abs(state.speed) > OFFROAD_LIMIT) state.speed -= OFFROAD_DECEL * dt;
+  state.shake = offroad && Math.abs(state.speed) > 1 ? (Math.random() - 0.5) * 0.012 : 0;
 
   state.playerX = Math.max(-2.4, Math.min(2.4, state.playerX));
-  state.speed = Math.max(0, Math.min(MAX_SPEED, state.speed));
-  state.position += state.speed * dt;
+  const minSpeed = state.mode === "driving" ? -REVERSE_MAX : 0;
+  state.speed = Math.max(minSpeed, Math.min(MAX_SPEED, state.speed));
+  state.position = Math.max(0, state.position + state.speed * dt);
+  if (state.position === 0 && state.speed < 0) state.speed = 0;
   state.topSpeed = Math.max(state.topSpeed, state.speed);
 
   scenery.update(seg.curve, speedPct, dt);
-  audio.setEngine(state.mode === "stopped" ? 0 : speedPct);
+  audio.setEngine(state.mode === "stopped" ? 0 : Math.abs(speedPct));
 
   // which résumé stop are we at?
   const idx = track.find(state.position).index;
@@ -265,7 +268,7 @@ function render() {
     view,
     {
       steer: state.steer,
-      kmh: Math.round((state.speed / MAX_SPEED) * 90),
+      kmh: Math.round((Math.abs(state.speed) / MAX_SPEED) * 90),
       stopsSeen: state.stopsSeen,
       stopsTotal: STOPS.length,
     },
