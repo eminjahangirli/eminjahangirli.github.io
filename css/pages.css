@@ -618,6 +618,7 @@
 .timeline__item {
   position: relative;
   padding: 26px 28px;
+  overflow: visible; /* lets the dot sit on the line outside the card */
 }
 .timeline__item + .timeline__item {
   margin-top: 18px;

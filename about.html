@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emin Jahangirli · About</title>
+    <meta name="description" content="Education, experience and skills of Emin Jahangirli: ADA University, IB Diploma, SOCAR-Dalgidj internship, F1 Baku volunteering and MUN." />
+    <meta name="theme-color" content="#102C40" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__blob ambient__blob--sky"></div>
+      <div class="ambient__blob ambient__blob--lime"></div>
+      <div class="ambient__blob ambient__blob--white"></div>
+    </div>
+
+    <header class="menubar">
+      <a class="menubar__brand" href="index.html" aria-label="Emin Jahangirli, home">
+        <span class="menubar__logo" aria-hidden="true">EJ</span>
+        <span>Emin Jahangirli</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="menubar__links">
+          <li><a class="menubar__link" href="index.html">Home</a></li>
+          <li><a class="menubar__link" href="about.html" aria-current="page">About</a></li>
+          <li><a class="menubar__link" href="projects.html">Projects</a></li>
+          <li><a class="menubar__link menubar__link--game" href="drive.html">Test Drive</a></li>
+        </ul>
+      </nav>
+      <div class="menubar__status">
+        <a class="menubar__icon" href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener" aria-label="Source code of this website on GitHub" title="View this site's code on GitHub"><svg aria-hidden="true"><use href="images/icons.svg#i-github"></use></svg></a>
+        <span class="menubar__clock" data-clock aria-hidden="true"></span>
+        <button class="menubar__icon menubar__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true"><use href="images/icons.svg#i-menu"></use></svg></button>
+      </div>
+      <div class="menubar__progress" aria-hidden="true"></div>
+    </header>
+    <nav class="menubar__dropdown glass" id="mobile-menu" aria-label="Mobile">
+      <a href="index.html"><svg aria-hidden="true"><use href="images/icons.svg#i-house"></use></svg>Home</a>
+      <a href="about.html" aria-current="page"><svg aria-hidden="true"><use href="images/icons.svg#i-person"></use></svg>About</a>
+      <a href="projects.html"><svg aria-hidden="true"><use href="images/icons.svg#i-folder"></use></svg>Projects</a>
+      <a href="drive.html"><svg aria-hidden="true"><use href="images/icons.svg#i-wheel"></use></svg>Test Drive</a>
+    </nav>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow" data-reveal>About</span>
+          <h1 data-reveal>The longer <span class="text-lime">version.</span></h1>
+          <p class="lede" data-reveal>
+            Where I studied, where I've worked and volunteered, and what I can do. Everything here is also on my CV,
+            just with more context than a CV has room for.
+          </p>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section" style="padding-top: 40px">
+        <div class="container">
+          <span class="eyebrow" data-reveal>Education</span>
+          <h2 class="section-title" data-reveal>From IB to engineering.</h2>
+          <div class="edu-grid" data-stagger>
+            <article class="edu-card glass glass--interactive" data-reveal>
+              <div class="edu-card__head">
+                <span class="app-icon app-icon--lime"><svg aria-hidden="true"><use href="images/icons.svg#i-chip"></use></svg></span>
+                <div>
+                  <h3>ADA University</h3>
+                  <span>BSc Electrical and Electronics Engineering · Sep 2026 to now</span>
+                </div>
+              </div>
+              <p>
+                I'm in my first year. The first semester is mostly engineering foundations, and SITE 1101 is the course
+                where I got to build things with a team every few weeks.
+              </p>
+              <span class="edu-card__label">This year</span>
+              <ul class="bullets">
+                <li>Mathematics, physics and programming</li>
+                <li>Principles of Information Systems (SITE 1101)</li>
+                <li>Team robotics project: a LEGO Mindstorms EV3 line follower with a colour sensor</li>
+                <li>Group projects and presentations, usually as team leader</li>
+              </ul>
+            </article>
+            <article class="edu-card glass glass--interactive" data-reveal>
+              <div class="edu-card__head">
+                <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-cap"></use></svg></span>
+                <div>
+                  <h3>School Lyceum No. 6</h3>
+                  <span>International Baccalaureate Diploma · 2018 to 2026</span>
+                </div>
+              </div>
+              <p>
+                I spent eight years at Lyceum No. 6 in Baku and finished with the IB Diploma in June 2026. The photo on
+                my home page is from the graduation ceremony.
+              </p>
+              <span class="edu-card__label">Higher level</span>
+              <div class="chips">
+                <span class="chip chip--lime"><small>HL</small> Math AA</span>
+                <span class="chip chip--lime"><small>HL</small> Physics</span>
+                <span class="chip chip--lime"><small>HL</small> English B</span>
+              </div>
+              <span class="edu-card__label">Standard level</span>
+              <div class="chips">
+                <span class="chip"><small>SL</small> Computer Science</span>
+                <span class="chip"><small>SL</small> Geography</span>
+                <span class="chip"><small>SL</small> Russian A</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience timeline -->
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <span class="eyebrow" data-reveal>Experience</span>
+          <h2 class="section-title" data-reveal>What I've done so far.</h2>
+          <div class="timeline">
+            <span class="timeline__fill" aria-hidden="true"></span>
+
+            <article class="timeline__item glass" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__head">
+                <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-mic"></use></svg></span>
+                <div>
+                  <span class="timeline__date">Feb 2025</span>
+                  <h3>Deputy Secretary-General</h3>
+                  <p class="timeline__org">School Lyceum No. 6 Model United Nations</p>
+                </div>
+              </div>
+              <p>
+                I was one of the people running our school's MUN conference. That meant coordinating the committees,
+                the chairs and the delegates, and keeping sessions with up to 100 delegates on schedule over two days.
+              </p>
+              <div class="chips"><span class="chip">Leadership</span><span class="chip">Public speaking</span><span class="chip">Event management</span></div>
+            </article>
+
+            <article class="timeline__item glass" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__head">
+                <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-drop"></use></svg></span>
+                <div>
+                  <span class="timeline__date">Jul 2025 to Aug 2025</span>
+                  <h3>Engineering intern</h3>
+                  <p class="timeline__org">SOCAR-Dalgidj LLC, Baku</p>
+                </div>
+              </div>
+              <p>
+                A month with a diving and underwater operations company. I took part in pre-project preparation for air
+                diving work and remotely operated vehicles (ROVs): maintenance, lifting operations, and watching repairs
+                being done. Looking at their work with fresh eyes, I was able to help them improve some of their
+                processes.
+              </p>
+              <div class="chips"><span class="chip">ROVs</span><span class="chip">Maintenance</span><span class="chip">Industry experience</span></div>
+            </article>
+
+            <article class="timeline__item glass" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__head">
+                <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-flag"></use></svg></span>
+                <div>
+                  <span class="timeline__date">Sep 2025</span>
+                  <h3>Volunteer, Events Team</h3>
+                  <p class="timeline__org">Formula 1 Azerbaijan Grand Prix, Baku City Circuit</p>
+                </div>
+              </div>
+              <p>
+                Four days in the official Fan Zone during the 2025 race weekend. I supervised activities, kept them
+                running on time, and answered visitors' questions and gave directions, mostly in English, as part of an
+                international team in very big crowds.
+              </p>
+              <div class="chips"><span class="chip">Teamwork</span><span class="chip">Communication</span><span class="chip">Working under pressure</span></div>
+            </article>
+
+            <article class="timeline__item glass" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__head">
+                <span class="app-icon app-icon--lime"><svg aria-hidden="true"><use href="images/icons.svg#i-people"></use></svg></span>
+                <div>
+                  <span class="timeline__date">Sep 2026 to now</span>
+                  <h3>Team 44 leader, SITE 1101</h3>
+                  <p class="timeline__org">ADA University</p>
+                </div>
+              </div>
+              <p>
+                I led our four-person team through three projects: logic gates, an Hour of Code lesson in a village and
+                an EV3 robot. I planned the work, did my own technical part each time, and edited all of the videos.
+                Details are on the <a class="text-lime" href="projects.html">Projects page</a>.
+              </p>
+              <div class="chips"><span class="chip">Planning</span><span class="chip">Video editing</span><span class="chip">Robotics</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <span class="eyebrow" data-reveal>Skills</span>
+          <h2 class="section-title" data-reveal>What I bring to a team.</h2>
+          <div class="skills-grid" data-stagger>
+            <article class="skill-card glass glass--interactive" data-reveal>
+              <span class="app-icon app-icon--lime"><svg aria-hidden="true"><use href="images/icons.svg#i-bolt"></use></svg></span>
+              <h3>Technical</h3>
+              <div class="chips">
+                <span class="chip">Front-end web design</span><span class="chip">Website development</span>
+                <span class="chip">Robotics (LEGO EV3)</span><span class="chip">Breadboard circuits</span>
+              </div>
+            </article>
+            <article class="skill-card glass glass--interactive" data-reveal>
+              <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-film"></use></svg></span>
+              <h3>Tools</h3>
+              <div class="chips">
+                <span class="chip">Video editing</span><span class="chip">PowerPoint</span><span class="chip">Word</span>
+                <span class="chip">Google Drive</span><span class="chip">Social media</span>
+              </div>
+            </article>
+            <article class="skill-card glass glass--interactive" data-reveal>
+              <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-people"></use></svg></span>
+              <h3>Working with people</h3>
+              <div class="chips">
+                <span class="chip">Organising and planning</span><span class="chip">Decision-making</span>
+                <span class="chip">Public speaking</span><span class="chip">Team leadership</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Outside class -->
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="bento" data-stagger style="margin-top: 0">
+            <article class="tile tile--w3 glass" data-reveal>
+              <span class="app-icon app-icon--lime"><svg aria-hidden="true"><use href="images/icons.svg#i-ball"></use></svg></span>
+              <h3>Outside class</h3>
+              <p>
+                I play on the ADA University volleyball team, and football and basketball with friends whenever there's
+                a free court. I also like video editing: every project video our team made went through my editing
+                timeline.
+              </p>
+            </article>
+            <article class="tile tile--w3 glass" data-reveal>
+              <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-globe"></use></svg></span>
+              <h3>Languages</h3>
+              <div class="tile__bottom">
+                <div class="lang-row"><span>Azerbaijani</span><span class="meter"><i style="--w: 100%"></i></span><b>Native</b></div>
+                <div class="lang-row"><span>English</span><span class="meter"><i style="--w: 86%"></i></span><b>C1</b></div>
+                <div class="lang-row"><span>Russian</span><span class="meter"><i style="--w: 86%"></i></span><b>C1</b></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="drive-cta glass" data-reveal>
+            <div>
+              <span class="eyebrow">Next</span>
+              <h2>See the projects.</h2>
+              <p>Photos, videos and what I personally did in each of the three SITE 1101 team projects.</p>
+              <a class="btn btn--primary" href="projects.html">Go to Projects <svg aria-hidden="true"><use href="images/icons.svg#i-arrow"></use></svg></a>
+            </div>
+            <div class="window glass" style="border-radius: 18px">
+              <div class="window__bar"><div class="window__lights"><span></span><span></span><span></span></div><div class="window__title">project3-line-follower.jpg</div></div>
+              <div class="window__body" style="aspect-ratio: 16 / 9"><img src="images/project3-line-follower.jpg" alt="EV3 robot on its black tape track" loading="lazy" width="1600" height="900" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="dock glass" aria-label="Footer">
+        <a class="dock__item" href="index.html">
+          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-house"></use></svg></span><span class="dock__label">Home</span>
+        </a>
+        <a class="dock__item" href="about.html" aria-current="page">
+          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-person"></use></svg></span><span class="dock__label">About</span>
+        </a>
+        <a class="dock__item" href="projects.html">
+          <span class="app-icon"><svg aria-hidden="true"><use href="images/icons.svg#i-folder"></use></svg></span><span class="dock__label">Projects</span>
+        </a>
+        <a class="dock__item" href="drive.html">
+          <span class="app-icon app-icon--lime"><svg aria-hidden="true"><use href="images/icons.svg#i-wheel"></use></svg></span><span class="dock__label">Test Drive</span>
+        </a>
+        <span class="dock__divider" aria-hidden="true"></span>
+        <a class="dock__item" href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener">
+          <span class="app-icon app-icon--white"><svg aria-hidden="true"><use href="images/icons.svg#i-github"></use></svg></span><span class="dock__label">Code on GitHub</span>
+        </a>
+      </nav>
+      <p class="site-footer__note">
+        © 2026 Emin Jahangirli · SITE 1101 at ADA University · Built with HTML, CSS and JavaScript ·
+        <a href="https://github.com/eminjahangirli/eminjahangirli.github.io" target="_blank" rel="noopener">Source on GitHub</a>
+      </p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
