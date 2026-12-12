@@ -1,0 +1,569 @@
+/* ==========================================================================
+   components.css — shared UI: menu bar, glass surfaces, buttons, windows,
+   chips, dock footer, scroll-reveal states and the video viewer
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Liquid glass surface
+   -------------------------------------------------------------------------- */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+}
+
+/* specular light that follows the pointer (position set in js/modules/glass.js) */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 30%) var(--my, -20%), rgba(255, 255, 255, 0.16), transparent 45%);
+  opacity: 0.7;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+/* bright rim on the top-left edge, like light caught in thick glass */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0) 70%, rgba(219, 255, 0, 0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass--interactive {
+  transition: transform 0.6s var(--ease-out), border-color 0.3s;
+}
+.glass--interactive:hover {
+  transform: translateY(-4px);
+  border-color: rgba(247, 250, 252, 0.28);
+}
+.glass--interactive:hover::before {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   macOS-style menu bar (navigation)
+   -------------------------------------------------------------------------- */
+.menubar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--menubar-h);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 14px;
+  background: rgba(11, 33, 49, 0.55);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border-bottom: 1px solid rgba(247, 250, 252, 0.1);
+  font-size: 14px;
+}
+
+.menubar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.menubar__logo {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--lime);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.menubar__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.menubar__link {
+  position: relative;
+  padding: 5px 11px;
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.menubar__link:hover {
+  background: rgba(247, 250, 252, 0.1);
+  color: var(--text);
+}
+.menubar__link[aria-current="page"] {
+  color: var(--text);
+  background: rgba(247, 250, 252, 0.12);
+}
+.menubar__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--lime);
+  transform: translateX(-50%);
+}
+.menubar__link--game {
+  color: var(--lime);
+}
+
+.menubar__status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.menubar__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--text);
+  transition: background 0.2s;
+}
+.menubar__icon:hover {
+  background: rgba(247, 250, 252, 0.1);
+}
+.menubar__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.menubar__clock {
+  padding: 4px 8px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.menubar__toggle {
+  display: none;
+}
+
+/* scroll progress line along the bottom edge of the menu bar */
+.menubar__progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--lime);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  box-shadow: 0 0 12px var(--lime);
+}
+
+/* dropdown menu for small screens */
+.menubar__dropdown {
+  position: fixed;
+  top: calc(var(--menubar-h) + 8px);
+  right: 10px;
+  z-index: 99;
+  width: min(260px, calc(100vw - 20px));
+  padding: 8px;
+  border-radius: var(--radius-m);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.35s var(--ease-out);
+}
+.menubar__dropdown.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.menubar__dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.menubar__dropdown a:hover,
+.menubar__dropdown a[aria-current="page"] {
+  background: rgba(247, 250, 252, 0.1);
+}
+.menubar__dropdown svg {
+  width: 20px;
+  height: 20px;
+  color: var(--lime);
+}
+
+@media (max-width: 760px) {
+  .menubar__links,
+  .menubar__clock {
+    display: none;
+  }
+  .menubar__toggle {
+    display: grid;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.3s, background 0.3s;
+  will-change: transform;
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s var(--ease-spring);
+}
+.btn:hover svg {
+  transform: translate(2px, -2px);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--lime);
+  color: var(--navy);
+  box-shadow: 0 10px 30px -10px rgba(219, 255, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.btn--primary:hover {
+  box-shadow: 0 16px 40px -12px rgba(219, 255, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn--glass {
+  background: rgba(247, 250, 252, 0.08);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.btn--glass:hover {
+  background: rgba(247, 250, 252, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   macOS window frame (used around photos)
+   -------------------------------------------------------------------------- */
+.window {
+  border-radius: 18px;
+  padding: 0;
+}
+.window__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding-inline: 14px;
+  border-bottom: 1px solid rgba(247, 250, 252, 0.1);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.window__lights {
+  display: flex;
+  gap: 8px;
+}
+.window__lights span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+.window__lights span:nth-child(2) {
+  background: #febc2e;
+}
+.window__lights span:nth-child(3) {
+  background: #28c840;
+}
+.window__title {
+  flex: 1;
+  text-align: center;
+  margin-right: 52px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.window__body img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   App-icon tiles (macOS squircle) and chips
+   -------------------------------------------------------------------------- */
+.app-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 22.5%;
+  background: linear-gradient(160deg, #2b5878, var(--navy-900));
+  color: var(--lime);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 6px rgba(0, 0, 0, 0.3), 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+}
+.app-icon svg {
+  width: 56%;
+  height: 56%;
+}
+.app-icon--lime {
+  background: linear-gradient(160deg, #eaff5c, #b8d600);
+  color: var(--navy);
+}
+.app-icon--white {
+  background: linear-gradient(160deg, #ffffff, #d9e3ea);
+  color: var(--navy);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(247, 250, 252, 0.06);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.chip--lime {
+  border-color: transparent;
+  background: var(--lime);
+  color: var(--navy);
+}
+.chip small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--lime);
+}
+.chip--lime small {
+  color: var(--navy);
+}
+
+/* --------------------------------------------------------------------------
+   Footer: a Dock with magnifying icons
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: 60px var(--gutter) 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 24px;
+  overflow: visible;
+}
+
+.dock__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dock__item .app-icon {
+  width: 52px;
+  height: 52px;
+  transform-origin: 50% 100%;
+  transform: scale(var(--scale, 1)) translateY(calc((var(--scale, 1) - 1) * -10px));
+  transition: transform 0.18s ease-out;
+}
+.dock__item[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--white);
+}
+.dock__divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 4px 2px;
+  background: rgba(247, 250, 252, 0.2);
+}
+
+/* tooltip label above each Dock icon */
+.dock__label {
+  position: absolute;
+  bottom: calc(100% + 18px);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(11, 33, 49, 0.9);
+  border: 1px solid var(--glass-border);
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.dock__item:hover .dock__label,
+.dock__item:focus-visible .dock__label {
+  opacity: 1;
+  transform: none;
+}
+
+.site-footer__note {
+  font-size: 14px;
+  color: var(--text-faint);
+  text-align: center;
+}
+.site-footer__note a {
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(247, 250, 252, 0.25);
+}
+.site-footer__note a:hover {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+
+@media (max-width: 480px) {
+  .dock {
+    gap: 6px;
+    padding: 8px;
+  }
+  .dock__item .app-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal (states toggled in js/modules/reveal.js)
+   -------------------------------------------------------------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px) scale(0.98);
+  filter: blur(8px);
+  transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out), filter 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js [data-reveal="left"] {
+  transform: translateX(-48px);
+}
+.js [data-reveal="right"] {
+  transform: translateX(48px);
+}
+.js [data-reveal="zoom"] {
+  transform: scale(0.9);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* words that light up one by one while scrolling (js/modules/scroll-text.js) */
+.scroll-text .word {
+  color: rgba(247, 250, 252, 0.18);
+  transition: color 0.25s;
+}
+.scroll-text .word.is-lit {
+  color: var(--text);
+}
+.scroll-text .word.is-lit.accent {
+  color: var(--lime);
+}
+
+/* --------------------------------------------------------------------------
+   Video viewer (YouTube, loaded only when opened)
+   -------------------------------------------------------------------------- */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7, 22, 33, 0.7);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.viewer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.viewer__window {
+  width: min(960px, 100%);
+  transform: scale(0.94);
+  transition: transform 0.45s var(--ease-spring);
+}
+.viewer.is-open .viewer__window {
+  transform: none;
+}
+.viewer__frame {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.viewer__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.viewer__close {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.viewer__close:hover {
+  box-shadow: 0 0 0 3px rgba(255, 95, 87, 0.3);
+}
